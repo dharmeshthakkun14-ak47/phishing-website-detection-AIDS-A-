@@ -1,268 +1,158 @@
-\# Phishing Website Detection Using Machine Learning
+# 🔐 Phishing Website Detection Using Machine Learning
 
+A Machine Learning project that aims to identify phishing and legitimate websites by analysing their URL features.
 
+## 📌 About the Project
 
-\## About the Project
+Phishing is a type of cyberattack where attackers create fake websites to trick users into sharing sensitive information such as passwords, banking details and personal data.
 
+This project focuses on detecting phishing URLs using Machine Learning algorithms. The system analyses different URL characteristics and classifies a website URL as either **Phishing** or **Legitimate**.
 
+The current development stage focuses on dataset analysis, data preprocessing, model training and evaluation.
 
-This project aims to detect phishing websites using Machine Learning techniques.
+## 🎯 Project Objectives
 
+- Understand phishing websites and their URL patterns.
+- Analyse a labelled phishing URL dataset.
+- Perform Exploratory Data Analysis (EDA).
+- Identify important features for phishing detection.
+- Train and compare different Machine Learning algorithms.
+- Select the best-performing model for future application development.
 
+## 📂 Dataset
 
-Phishing websites are fake websites designed to steal sensitive information such as usernames, passwords and banking details.
+**Dataset:** PhiUSIIL Phishing URL Dataset  
+**Source:** UCI Machine Learning Repository  
+**Total Records:** 235,795  
+**Records After Duplicate Removal:** 235,370  
+**Total Features:** 56  
 
+The dataset contains URL-related information and labels that help distinguish phishing websites from legitimate websites.
 
+### Target Labels
 
-The goal of this project is to build a system that analyses website URLs and predicts whether they are \*\*Phishing\*\* or \*\*Legitimate\*\*.
-
-
-
-Currently, the project focuses on dataset analysis, preprocessing and training machine learning models.
-
-
-
-\## Dataset
-
-
-
-\- \*\*Dataset Name:\*\* PhiUSIIL Phishing URL Dataset
-
-\- \*\*Source:\*\* UCI Machine Learning Repository
-
-\- \*\*Original Records:\*\* 235,795
-
-\- \*\*Features:\*\* 56 columns
-
-\- \*\*Records After Removing Duplicates:\*\* 235,370
-
-\- \*\*Target Column:\*\* `label`
-
-
-
-\### Label Information
-
-
-
-| Label | Meaning |
-
-|---|---|
-
+| Label | Classification |
+|:---:|---|
 | 0 | Phishing |
-
 | 1 | Legitimate |
 
+## 🔍 Exploratory Data Analysis
 
+The following analysis was performed:
 
-\## Technologies Used
+- Dataset structure and information analysis.
+- Missing-value detection.
+- Duplicate URL identification and removal.
+- Analysis of phishing and legitimate URL distribution.
+- URL length distribution analysis.
+- Feature selection for Machine Learning.
 
+### Dataset Visualisation
 
+Visualisations were created using Matplotlib to understand the distribution of URL classes and URL lengths.
 
-\- Python
+## ⚙️ Machine Learning
 
-\- Pandas
+Three Machine Learning algorithms were trained and evaluated:
 
-\- NumPy
+1. Logistic Regression
+2. Decision Tree Classifier
+3. Random Forest Classifier
 
-\- Matplotlib
+### Selected Model: Random Forest
 
-\- Seaborn
+Random Forest was selected as the current final model based on its performance during evaluation.
 
-\- Scikit-learn
+### Model Performance
 
-\- Jupyter Notebook
+**Accuracy: Approximately 99.78%**
 
-\- VS Code
+Evaluation was performed using:
 
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
 
+### Confusion Matrix
 
-\## Project Workflow
-
-
-
-1\. Collected the phishing URL dataset.
-
-2\. Loaded and explored the dataset using Pandas.
-
-3\. Checked missing values and duplicate URLs.
-
-4\. Removed duplicate URLs.
-
-5\. Performed Exploratory Data Analysis (EDA).
-
-6\. Created visualisations to understand the dataset.
-
-7\. Selected 11 features for model training.
-
-8\. Split the dataset into training and testing sets.
-
-9\. Trained multiple Machine Learning algorithms.
-
-10\. Evaluated model performance.
-
-11\. Selected Random Forest as the current final model.
-
-
-
-\## Machine Learning Algorithms
-
-
-
-The following algorithms were trained and compared:
-
-
-
-\- Logistic Regression
-
-\- Decision Tree
-
-\- Random Forest
-
-
-
-\*\*Selected Model:\*\* Random Forest Classifier
-
-
-
-\## Model Performance
-
-
-
-The Random Forest model achieved approximately \*\*99.78% accuracy\*\* on the test dataset.
-
-
-
-\### Confusion Matrix
-
-
-
-| | Predicted Phishing | Predicted Legitimate |
-
+| Actual / Predicted | Phishing | Legitimate |
 |---|---:|---:|
+| Phishing | 20,012 | 92 |
+| Legitimate | 11 | 26,959 |
 
-| Actual Phishing | 20,012 | 92 |
+The model correctly classified 46,971 out of 47,074 test samples.
 
-| Actual Legitimate | 11 | 26,959 |
+*Note: These results are based on the current dataset and test split. Further testing on independent real-world URLs is required.*
 
+## 🛠️ Technologies Used
 
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualisation |
+| Seaborn | Data visualisation |
+| Scikit-learn | Machine Learning |
+| Jupyter Notebook | Data analysis and experimentation |
+| VS Code | Development environment |
+| Git & GitHub | Version control |
 
-The model was evaluated using:
-
-\- Accuracy
-
-\- Precision
-
-\- Recall
-
-\- F1-score
-
-\- Confusion Matrix
-
-
-
-\*Note: These results are based on the current dataset and test split. Further testing on unseen, real-world URLs will be needed.\*
-
-
-
-\## Project Structure
-
-
+## 📁 Project Structure
 
 ```text
-
-phishing url(internship)/
-
+phishing-website-detection/
 │
-
 ├── dataset/
-
-│   └── PhiUSIIL\\\_Phishing\\\_URL\\\_Dataset.csv
-
+│   └── PhiUSIIL_Phishing_URL_Dataset.csv
 │
-
 ├── models/
-
-│   └── phishing\\\_model.pkl
-
+│   └── phishing_model.pkl
 │
-
 ├── notebooks/
-
 │   └── eda.ipynb
-
 │
-
-├── backend/
-
-│
-
-├── frontend/
-
-│
-
 ├── requirements.txt
-
 ├── README.md
-
 └── .gitignore
-
 ```
 
+## 🚧 Development Progress
 
+| Task | Status |
+|---|---|
+| Dataset collection | ✅ Completed |
+| Dataset exploration | ✅ Completed |
+| Missing-value analysis | ✅ Completed |
+| Duplicate removal | ✅ Completed |
+| Exploratory Data Analysis | ✅ Completed |
+| Feature selection | ✅ Completed |
+| Model training | ✅ Completed |
+| Model evaluation | ✅ Completed |
+| Random Forest model saving | ✅ Completed |
+| Frontend development | ⏳ Pending |
+| Backend development | ⏳ Pending |
+| Model integration | ⏳ Pending |
+| Final application testing | ⏳ Pending |
 
-\## Current Progress
+## 🔮 Future Enhancements
 
+- Develop a user-friendly web interface.
+- Build a backend using Flask.
+- Allow users to enter URLs for detection.
+- Extract URL features automatically.
+- Integrate the trained Random Forest model.
+- Display prediction results through the web interface.
+- Test the application using unseen URLs.
 
+## 👨‍💻 Project Information
 
-\- \[x] Dataset collection
+**Project Title:** Phishing Website Detection Using Machine Learning  
+**Domain:** Artificial Intelligence & Machine Learning  
+**Project Type:** Internship Project  
+**Status:** Machine Learning Model Development Completed; Web Application in Progress.
 
-\- \[x] Data exploration
-
-\- \[x] Missing-value analysis
-
-\- \[x] Duplicate removal
-
-\- \[x] Exploratory Data Analysis
-
-\- \[x] Feature selection
-
-\- \[x] Model training
-
-\- \[x] Model evaluation
-
-\- \[x] Random Forest model saved
-
-\- \[ ] Frontend development
-
-\- \[ ] Backend development
-
-\- \[ ] Frontend and backend integration
-
-\- \[ ] Final application testing
-
-
-
-\## Future Scope
-
-
-
-\- Develop a user-friendly frontend.
-
-\- Build a backend using Flask.
-
-\- Allow users to enter website URLs.
-
-\- Extract URL features automatically.
-
-\- Integrate the trained Random Forest model.
-
-\- Display phishing or legitimate predictions.
-
-
-
-\## Author
-
-
-
-Developed as part of a Machine Learning Internship Project.
-
+---
+*Developed as part of a Machine Learning Internship Project.*

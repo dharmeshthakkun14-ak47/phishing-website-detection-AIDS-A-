@@ -157,3 +157,20 @@ footer {
     border-radius: 8px;
     font-size: 14px;
 }
+#result.phishing {
+    border: 1px solid #d9534f;
+    color: #ff7777;
+    background-color: #352326;
+}
+
+#result.legitimate {
+    border: 1px solid #4caf78;
+    color: #7ee2a5;
+    background-color: #20352e;
+}
+
+#result.error {
+    border: 1px solid #d99b45;
+    color: #f5c477;
+    background-color: #382f20;
+}

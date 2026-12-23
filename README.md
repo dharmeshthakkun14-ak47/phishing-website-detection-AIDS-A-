@@ -1,158 +1,223 @@
 # 🔐 Phishing Website Detection Using Machine Learning
 
-A Machine Learning project that aims to identify phishing and legitimate websites by analysing their URL features.
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![Machine Learning](https://img.shields.io/badge/Machine_Learning-Random_Forest-green)
+![Flask](https://img.shields.io/badge/Backend-Flask-black?logo=flask)
+![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-orange)
+![Accuracy](https://img.shields.io/badge/Test_Accuracy-99.51%25-brightgreen)
 
-## 📌 About the Project
+### 🚀 A Machine Learning Based Web Application for Detecting Potentially Phishing URLs.
 
-Phishing is a type of cyberattack where attackers create fake websites to trick users into sharing sensitive information such as passwords, banking details and personal data.
+---
 
-This project focuses on detecting phishing URLs using Machine Learning algorithms. The system analyses different URL characteristics and classifies a website URL as either **Phishing** or **Legitimate**.
+## 📌 About The Project
 
-The current development stage focuses on dataset analysis, data preprocessing, model training and evaluation.
+Phishing is one of the most common cybersecurity threats. Attackers create fake websites that imitate legitimate platforms to steal sensitive information such as passwords, banking details and personal data.
+
+This project uses **Machine Learning** to analyse URL characteristics and classify website URLs as:
+
+- 🟢 Legitimate
+- 🔴 Phishing
+
+The application combines a Random Forest classification model with a Flask backend and an interactive web frontend to provide URL predictions.
+
+---
 
 ## 🎯 Project Objectives
 
-- Understand phishing websites and their URL patterns.
-- Analyse a labelled phishing URL dataset.
-- Perform Exploratory Data Analysis (EDA).
-- Identify important features for phishing detection.
-- Train and compare different Machine Learning algorithms.
-- Select the best-performing model for future application development.
+- 🔍 Identify potentially phishing URLs using machine learning.
+- 🧠 Extract meaningful features from website URLs.
+- 📊 Train and evaluate machine learning models.
+- 🌐 Develop an interactive web application.
+- ⚙️ Integrate the trained ML model with Flask.
+- ⚡ Provide quick URL predictions through a simple interface.
 
-## 📂 Dataset
+---
 
-**Dataset:** PhiUSIIL Phishing URL Dataset  
-**Source:** UCI Machine Learning Repository  
-**Total Records:** 235,795  
-**Records After Duplicate Removal:** 235,370  
-**Total Features:** 56  
-
-The dataset contains URL-related information and labels that help distinguish phishing websites from legitimate websites.
-
-### Target Labels
-
-| Label | Classification |
-|:---:|---|
-| 0 | Phishing |
-| 1 | Legitimate |
-
-## 🔍 Exploratory Data Analysis
-
-The following analysis was performed:
-
-- Dataset structure and information analysis.
-- Missing-value detection.
-- Duplicate URL identification and removal.
-- Analysis of phishing and legitimate URL distribution.
-- URL length distribution analysis.
-- Feature selection for Machine Learning.
-
-### Dataset Visualisation
-
-Visualisations were created using Matplotlib to understand the distribution of URL classes and URL lengths.
-
-## ⚙️ Machine Learning
-
-Three Machine Learning algorithms were trained and evaluated:
-
-1. Logistic Regression
-2. Decision Tree Classifier
-3. Random Forest Classifier
-
-### Selected Model: Random Forest
-
-Random Forest was selected as the current final model based on its performance during evaluation.
-
-### Model Performance
-
-**Accuracy: Approximately 99.78%**
-
-Evaluation was performed using:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-
-### Confusion Matrix
-
-| Actual / Predicted | Phishing | Legitimate |
-|---|---:|---:|
-| Phishing | 20,012 | 92 |
-| Legitimate | 11 | 26,959 |
-
-The model correctly classified 46,971 out of 47,074 test samples.
-
-*Note: These results are based on the current dataset and test split. Further testing on independent real-world URLs is required.*
-
-## 🛠️ Technologies Used
+## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Programming language |
-| Pandas | Data manipulation |
-| NumPy | Numerical operations |
-| Matplotlib | Data visualisation |
-| Seaborn | Data visualisation |
-| Scikit-learn | Machine Learning |
-| Jupyter Notebook | Data analysis and experimentation |
-| VS Code | Development environment |
-| Git & GitHub | Version control |
+| 🐍 Python | Main programming language |
+| 🐼 Pandas | Dataset handling and processing |
+| 🔢 NumPy | Numerical operations |
+| 🤖 Scikit-learn | Machine learning |
+| 🌳 Random Forest | Classification algorithm |
+| 📦 Joblib | Saving and loading the model |
+| 🌐 Flask | Backend development |
+| 🎨 HTML | Frontend structure |
+| 🖌️ CSS | Frontend styling |
+| ⚡ JavaScript | Frontend functionality |
+| 🔗 Git & GitHub | Version control |
+
+---
+
+## 📂 Dataset
+
+**Dataset:** PhiUSIIL Phishing URL Dataset
+
+- 📌 Total records: Approximately 235,795
+- 📌 Selected input features: 11
+- 📌 Target column: `label`
+
+The dataset contains labelled URLs and different characteristics that help the machine learning model distinguish between phishing and legitimate URLs.
+
+### 🔎 Selected Features
+
+The model uses the following 11 URL-based features:
+
+| No. | Feature |
+|---:|---|
+| 1 | URLLength |
+| 2 | DomainLength |
+| 3 | IsDomainIP |
+| 4 | NoOfSubDomain |
+| 5 | HasObfuscation |
+| 6 | NoOfLettersInURL |
+| 7 | NoOfDegitsInURL |
+| 8 | NoOfEqualsInURL |
+| 9 | NoOfQMarkInURL |
+| 10 | NoOfAmpersandInURL |
+| 11 | IsHTTPS |
+
+---
+
+## 🤖 Machine Learning Model
+
+### 🌳 Random Forest Classifier
+
+Random Forest is an ensemble machine learning algorithm that combines multiple decision trees to make predictions.
+
+### ⚙️ Training Workflow
+
+1. 📥 Load the phishing URL dataset.
+2. 🧹 Select the required URL features.
+3. 🎯 Separate input features and target labels.
+4. ✂️ Split the dataset into training and testing sets.
+5. 🌳 Train the Random Forest classifier.
+6. 📊 Evaluate model performance.
+7. 💾 Save the trained model using Joblib.
+
+### 📈 Model Performance
+
+The latest retrained model achieved the following results:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | **99.51%** |
+| Training Data | 80% |
+| Testing Data | 20% |
+| Test Records | 47,159 |
+
+### 📊 Confusion Matrix
+
+| Actual / Predicted | Phishing | Legitimate |
+|---|---:|---:|
+| 🔴 Phishing | 19,986 | 203 |
+| 🟢 Legitimate | 29 | 26,941 |
+
+*Note: These results represent performance on the held-out test dataset.*
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+                 👤 USER
+                   |
+                   v
+            🌐 WEB INTERFACE
+              HTML / CSS / JS
+                   |
+                   v
+             ⚙️ FLASK BACKEND
+                   |
+                   v
+           🔍 FEATURE EXTRACTION
+                   |
+                   v
+            🌳 RANDOM FOREST
+                   |
+                   v
+              📊 PREDICTION
+                   |
+                   v
+            🖥️ DISPLAY RESULT
+```
+
+---
 
 ## 📁 Project Structure
 
 ```text
-phishing-website-detection/
+phishing url(internship)/
 │
-├── dataset/
+├── 📂 dataset/
 │   └── PhiUSIIL_Phishing_URL_Dataset.csv
 │
-├── models/
-│   └── phishing_model.pkl
+├── 📂 frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
 │
-├── notebooks/
+├── 📂 models/
+│   ├── phishing_model.pkl
+│   └── phishing_model_backup.pkl
+│
+├── 📂 notebooks/
 │   └── eda.ipynb
 │
+├── app.py
+├── feature_extraction.py
+├── train_model.py
 ├── requirements.txt
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
-## 🚧 Development Progress
+---
 
-| Task | Status |
-|---|---|
-| Dataset collection | ✅ Completed |
-| Dataset exploration | ✅ Completed |
-| Missing-value analysis | ✅ Completed |
-| Duplicate removal | ✅ Completed |
-| Exploratory Data Analysis | ✅ Completed |
-| Feature selection | ✅ Completed |
-| Model training | ✅ Completed |
-| Model evaluation | ✅ Completed |
-| Random Forest model saving | ✅ Completed |
-| Frontend development | ⏳ Pending |
-| Backend development | ⏳ Pending |
-| Model integration | ⏳ Pending |
-| Final application testing | ⏳ Pending |
+## 🌐 Live Demo
 
-## 🔮 Future Enhancements
+🚧 **Deployment coming soon!**
 
-- Develop a user-friendly web interface.
-- Build a backend using Flask.
-- Allow users to enter URLs for detection.
-- Extract URL features automatically.
-- Integrate the trained Random Forest model.
-- Display prediction results through the web interface.
-- Test the application using unseen URLs.
-
-## 👨‍💻 Project Information
-
-**Project Title:** Phishing Website Detection Using Machine Learning  
-**Domain:** Artificial Intelligence & Machine Learning  
-**Project Type:** Internship Project  
-**Status:** Machine Learning Model Development Completed; Web Application in Progress.
+The hosted application link will be added here once deployment is complete.
 
 ---
-*Developed as part of a Machine Learning Internship Project.*
+
+## ▶️ How It Works
+
+1. Open the web application.
+2. Enter a website URL in the input field.
+3. Click the **Scan Website** button.
+4. The frontend sends the URL to the Flask backend.
+5. The backend extracts 11 URL features.
+6. The Random Forest model analyses the extracted features.
+7. The prediction is displayed on the frontend.
+
+---
+
+## 📸 Application Screenshots
+
+Screenshots of the application:
+
+![Legitimate URL Result](screenshots/legitimate.png)
+
+![Phishing URL Result](screenshots/phishing.png)
+
+---
+
+## 🔮 Future Improvements
+
+- 📊 Improve model generalisation and prediction reliability.
+- 🧠 Experiment with additional machine learning algorithms.
+- 🔍 Introduce more URL-based security features.
+- 📈 Add detailed prediction reports.
+- 🎨 Improve the user interface and dashboard.
+- ☁️ Deploy the application online.
+- 🛡️ Evaluate the system using independently labelled real-world URLs.
+
+---
+
+⭐ **If you find this project interesting, consider giving it a star!**
+
+💙 *Built with Python, Machine Learning and curiosity.*

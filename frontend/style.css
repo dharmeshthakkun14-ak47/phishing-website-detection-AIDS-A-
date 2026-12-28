@@ -1477,3 +1477,160 @@ footer p {
         padding: 35px 6%;
     }
 }
+/* ==============================
+   GOOGLE USER NAVIGATION
+============================== */
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.dashboard-link {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.dashboard-link:hover {
+    color: var(--terracotta);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.user-profile img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--terracotta);
+}
+
+.user-profile span {
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.logout-button {
+    background: var(--terracotta);
+    color: white !important;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    background: var(--brown);
+}
+
+@media (max-width: 900px) {
+
+    .nav-user {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .user-profile span {
+        display: none;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .nav-user {
+        width: 100%;
+        justify-content: center;
+    }
+
+}/* PROFILE DROPDOWN */
+
+.profile-dropdown {
+    position: relative;
+    margin-left: 20px;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f4e7d9;
+    border: 1px solid #ddc5ad;
+    border-radius: 30px;
+    padding: 7px 14px;
+    cursor: pointer;
+    color: #38291f;
+    font-family: inherit;
+}
+
+.profile-button img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-arrow {
+    font-size: 18px;
+}
+
+.profile-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    width: 230px;
+    background: #fff9f2;
+    border: 1px solid #ddc5ad;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(56, 41, 31, 0.15);
+    z-index: 1000;
+}
+
+.profile-menu.show {
+    display: block;
+}
+
+.profile-info {
+    padding: 12px;
+    border-bottom: 1px solid #ddc5ad;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.profile-info strong {
+    color: #38291f;
+}
+
+.profile-info small {
+    color: #89796d;
+    overflow-wrap: anywhere;
+}
+
+.profile-menu a {
+    display: block;
+    padding: 12px;
+    text-decoration: none;
+    color: #38291f;
+    border-radius: 8px;
+}
+
+.profile-menu a:hover {
+    background: #f0e1d1;
+}
+
+.logout-link {
+    color: #a34f3d !important;
+}

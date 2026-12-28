@@ -6,8 +6,9 @@ from flask import (
 import joblib
 import pandas as pd
 import os
-import sqlite3
+import psycopg
 
+from psycopg.rows import dict_row
 from functools import wraps
 from urllib.parse import urlparse
 from dotenv import load_dotenv
@@ -28,9 +29,13 @@ load_dotenv()
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
 SECRET_KEY = os.getenv("SECRET_KEY")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET or not SECRET_KEY:
     raise ValueError("Google credentials or SECRET_KEY missing in .env file")
+
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL missing in .env file")
 
 os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
 
@@ -82,10 +87,8 @@ TRUSTED_DOMAINS = {
     "gmail.com",
     "googleapis.com",
     "gstatic.com",
-
     "github.com",
     "githubassets.com",
-
     "microsoft.com",
     "microsoftonline.com",
     "live.com",
@@ -93,13 +96,11 @@ TRUSTED_DOMAINS = {
     "office.com",
     "office365.com",
     "azure.com",
-
     "amazon.com",
     "amazon.in",
     "amazon.co.uk",
     "amazon.de",
     "amazon.co.jp",
-
     "zoom.us",
     "zoom.com"
 }
@@ -221,13 +222,15 @@ def generate_reasoning(features, prediction):
 
 
 # ==============================
-# DATABASE CONNECTION
+# DATABASE CONNECTION - NEON
 # ==============================
 
 def get_db():
 
-    conn = sqlite3.connect("users.db")
-    conn.row_factory = sqlite3.Row
+    conn = psycopg.connect(
+        DATABASE_URL,
+        row_factory=dict_row
+    )
 
     return conn
 
@@ -441,9 +444,9 @@ def google_callback():
             INSERT INTO users
             (google_id, name, email, picture)
 
-            VALUES (?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s)
 
-            ON CONFLICT(google_id)
+            ON CONFLICT (google_id)
             DO UPDATE SET
 
             name = excluded.name,
@@ -459,10 +462,12 @@ def google_callback():
 
         conn.commit()
 
-        user = cursor.execute(
-            "SELECT id FROM users WHERE google_id = ?",
+        cursor.execute(
+            "SELECT id FROM users WHERE google_id = %s",
             (google_id,)
-        ).fetchone()
+        )
+
+        user = cursor.fetchone()
 
         conn.close()
 
@@ -537,33 +542,41 @@ def dashboard():
 
     user_id = session["user_id"]
 
-    total_scans = cursor.execute("""
-        SELECT COUNT(*)
+    cursor.execute("""
+        SELECT COUNT(*) AS count
         FROM scan_history
-        WHERE user_id = ?
-    """, (user_id,)).fetchone()[0]
+        WHERE user_id = %s
+    """, (user_id,))
 
-    phishing_count = cursor.execute("""
-        SELECT COUNT(*)
+    total_scans = cursor.fetchone()["count"]
+
+    cursor.execute("""
+        SELECT COUNT(*) AS count
         FROM scan_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         AND prediction = 'Phishing'
-    """, (user_id,)).fetchone()[0]
+    """, (user_id,))
 
-    legitimate_count = cursor.execute("""
-        SELECT COUNT(*)
+    phishing_count = cursor.fetchone()["count"]
+
+    cursor.execute("""
+        SELECT COUNT(*) AS count
         FROM scan_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         AND prediction = 'Legitimate'
-    """, (user_id,)).fetchone()[0]
+    """, (user_id,))
 
-    history = cursor.execute("""
+    legitimate_count = cursor.fetchone()["count"]
+
+    cursor.execute("""
         SELECT url, prediction, scan_date
         FROM scan_history
-        WHERE user_id = ?
+        WHERE user_id = %s
         ORDER BY id DESC
         LIMIT 10
-    """, (user_id,)).fetchall()
+    """, (user_id,))
+
+    history = cursor.fetchall()
 
     conn.close()
 
@@ -820,13 +833,9 @@ def predict():
                 "error": "Please enter a URL"
             }), 400
 
-        # Add HTTPS if protocol is missing
-
         if not url.startswith(("http://", "https://")):
 
             url = "https://" + url
-
-        # Validate URL
 
         parsed_url = urlparse(url)
 
@@ -839,8 +848,6 @@ def predict():
             return jsonify({
                 "error": "Invalid URL"
             }), 400
-
-        # Check trusted domain
 
         if is_trusted_website(url):
 
@@ -861,31 +868,18 @@ def predict():
 
         else:
 
-            # Extract URL features
-
             features = extract_features(url)
-
-            # Convert features into DataFrame
 
             features_df = pd.DataFrame(
                 [features],
                 columns=feature_names
             )
 
-            # Make prediction
-
             prediction = model.predict(features_df)[0]
 
-            # Dataset mapping:
-            # 0 = Phishing
-            # 1 = Legitimate
-
             if prediction == 1:
-
                 result = "Legitimate"
-
             else:
-
                 result = "Phishing"
 
             explanation = generate_reasoning(
@@ -893,7 +887,7 @@ def predict():
                 result
             )
 
-        # Save scan history
+        # Save scan history in Neon
 
         conn = get_db()
         cursor = conn.cursor()
@@ -903,7 +897,7 @@ def predict():
             INSERT INTO scan_history
             (user_id, url, prediction)
 
-            VALUES (?, ?, ?)
+            VALUES (%s, %s, %s)
 
         """, (
             session["user_id"],
@@ -913,8 +907,6 @@ def predict():
 
         conn.commit()
         conn.close()
-
-        # Send result to frontend
 
         return jsonify({
 

@@ -1,5 +1,6 @@
-﻿.venv/
+﻿.env
+users.db
+.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-.env

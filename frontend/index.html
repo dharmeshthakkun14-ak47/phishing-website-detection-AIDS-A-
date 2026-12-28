@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,124 +5,209 @@ html
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PhishGuard | Website Security</title>
+    <title>PhishGuard | Smart URL Protection</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
     <nav class="navbar">
 
-        <div class="logo">
-            🛡️ PhishGuard
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            PhishGuard
+        </a>
+
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/scanner">Scanner</a>
+            <a href="/about">About</a>
         </div>
 
-        <div class="nav-text">
-            AI-Powered URL Protection
-        </div>
+        <a href="/scanner" class="nav-button">
+            Scan URL ↗
+        </a>
 
     </nav>
 
 
-    <!-- Main Section -->
-    <main class="container">
+    <main>
 
-        <div class="icon">🔐</div>
+        <section class="hero">
 
-        <h1>Phishing Website Detection</h1>
+            <div class="hero-content">
 
-        <p class="description">
-            Stay safe from online threats.
-            Check whether a website URL is legitimate or potentially harmful
-            using Machine Learning.
-        </p>
+                <div class="tag">
+                    <span class="status-dot"></span>
+                    SMART WEB PROTECTION
+                </div>
+
+                <h1>
+                    Browse with<br>
+                    confidence. Stay<br>
+                    <span>protected.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Your online safety starts here.
+                    Detect suspicious websites using machine learning
+                    and make smarter decisions before clicking.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/scanner" class="primary-button">
+                        Check a website →
+                    </a>
+
+                    <a href="/about" class="secondary-button">
+                        Discover PhishGuard
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span>✦</span>
+                    Intelligent URL analysis · Simple · Fast
+                </div>
+
+            </div>
 
 
-        <!-- URL Scanner -->
-        <div class="scanner">
+            <div class="hero-visual">
 
-            <label for="urlInput">Enter Website URL</label>
+                <div class="visual-circle circle-one"></div>
+                <div class="visual-circle circle-two"></div>
 
-            <input
-                type="text"
-                id="urlInput"
-                placeholder="Example: https://www.google.com"
-                autocomplete="url"
-            >
+                <div class="visual-card">
 
-            <button id="scanButton">
-                Scan Website
-            </button>
+                    <div class="visual-top">
+                        <span>SECURITY OVERVIEW</span>
+                        <span class="live-dot"></span>
+                    </div>
 
-            <div id="result"></div>
+                    <div class="shield">🛡️</div>
 
-        </div>
+                    <h3>Your safety matters.</h3>
+
+                    <p>
+                        Every link deserves a second look.
+                    </p>
+
+                    <div class="visual-line"></div>
+
+                    <div class="visual-bottom">
+                        <span>AI-Powered Protection</span>
+                        <span>✦</span>
+                    </div>
+
+                </div>
+
+                <div class="floating-badge">
+                    <span>✦</span>
+                    Smart Detection
+                </div>
+
+            </div>
+
+        </section>
 
 
-        <!-- Features -->
-        <section class="features">
+        <section class="home-features">
 
-            <div class="feature">
+            <div class="section-heading">
 
-                <span>⚡</span>
+                <span class="section-label">WHY PHISHGUARD</span>
 
-                <h3>Fast Detection</h3>
+                <h2>
+                    Protection made <span>smarter.</span>
+                </h2>
 
                 <p>
-                    Quickly analyse website URLs.
+                    Technology that helps you recognise suspicious websites.
                 </p>
 
             </div>
 
 
-            <div class="feature">
+            <div class="features">
 
-                <span>🤖</span>
+                <div class="feature">
+                    <div class="feature-icon">✧</div>
+                    <h3>Quick Analysis</h3>
+                    <p>
+                        Analyse website URLs quickly and receive
+                        a prediction from our trained model.
+                    </p>
+                    <span class="feature-number">01</span>
+                </div>
 
-                <h3>Machine Learning</h3>
 
-                <p>
-                    Uses trained ML algorithms for detection.
-                </p>
+                <div class="feature">
+                    <div class="feature-icon">◈</div>
+                    <h3>Machine Learning</h3>
+                    <p>
+                        Uses a trained Random Forest model
+                        to identify suspicious URL patterns.
+                    </p>
+                    <span class="feature-number">02</span>
+                </div>
+
+
+                <div class="feature">
+                    <div class="feature-icon">◇</div>
+                    <h3>Safer Browsing</h3>
+                    <p>
+                        Helps identify potentially harmful
+                        links before you decide to visit them.
+                    </p>
+                    <span class="feature-number">03</span>
+                </div>
 
             </div>
 
+        </section>
 
-            <div class="feature">
 
-                <span>🔒</span>
+        <section class="home-cta">
 
-                <h3>Online Safety</h3>
+            <span class="section-label">TAKE THE FIRST STEP</span>
 
-                <p>
-                    Helps identify potentially dangerous URLs.
-                </p>
+            <h2>Think before you click.</h2>
 
-            </div>
+            <p>
+                Check a website URL and make a more informed decision.
+            </p>
+
+            <a href="/scanner" class="primary-button">
+                Start Scanning →
+            </a>
 
         </section>
 
     </main>
 
 
-    <!-- Footer -->
     <footer>
 
-        <p>
-            PhishGuard | Phishing Website Detection Using Machine Learning
-        </p>
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            PhishGuard
+        </a>
 
-        <p class="footer-note">
-            Academic Internship Project
-        </p>
+        <p>Making the internet a little safer, one URL at a time.</p>
+
+        <span class="copyright">
+            © 2026 PhishGuard. All rights reserved.
+        </span>
 
     </footer>
 
-
-    <script src="script.js"></script>
-
 </body>
-
 </html>

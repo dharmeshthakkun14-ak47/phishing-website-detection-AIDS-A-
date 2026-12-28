@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>URL Scanner | PhishGuard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            PhishGuard
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/scanner" class="active">Scanner</a>
+            <a href="/about">About</a>
+        </div>
+
+        <a href="/scanner" class="nav-button">
+            Scan URL ↗
+        </a>
+
+    </nav>
+
+
+    <main class="scanner-page">
+
+        <div class="scanner-intro">
+
+            <span class="section-label">PHISHGUARD SECURITY TOOL</span>
+
+            <h1>
+                Check before<br>
+                you <span>click.</span>
+            </h1>
+
+            <p>
+                Not sure whether a website is safe?
+                Enter its URL below and let our machine learning
+                model analyse it for potential phishing threats.
+            </p>
+
+        </div>
+
+
+        <div class="scanner">
+
+            <div class="scanner-header">
+
+                <div class="scanner-icon">⌕</div>
+
+                <div>
+                    <h3>Website Security Scanner</h3>
+                    <p>Analyse a URL before you visit.</p>
+                </div>
+
+            </div>
+
+
+            <label for="urlInput">Enter Website URL</label>
+
+            <div class="input-group">
+
+                <span class="input-icon">↗</span>
+
+                <input
+                    type="text"
+                    id="urlInput"
+                    placeholder="https://example.com"
+                    autocomplete="url"
+                >
+
+                <button id="scanButton">
+                    Scan Website →
+                </button>
+
+            </div>
+
+
+            <div class="scanner-footer">
+                <span>✦</span>
+                Your URL is analysed without opening the website.
+            </div>
+
+
+            <div id="result" aria-live="polite"></div>
+
+        </div>
+
+
+        <div class="scanner-info">
+
+            <div class="info-card">
+                <span>01</span>
+                <h3>Enter a URL</h3>
+                <p>Paste the website address you want to check.</p>
+            </div>
+
+            <div class="info-card">
+                <span>02</span>
+                <h3>AI Analysis</h3>
+                <p>Our Random Forest model analyses URL features.</p>
+            </div>
+
+            <div class="info-card">
+                <span>03</span>
+                <h3>View Results</h3>
+                <p>Get your website classification result.</p>
+            </div>
+
+        </div>
+
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </main>
+
+
+    <footer>
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✦</span>
+            PhishGuard
+        </a>
+
+        <p>Making the internet a little safer, one URL at a time.</p>
+
+        <span class="copyright">
+            © 2026 PhishGuard. All rights reserved.
+        </span>
+
+    </footer>
+
+
+    <script src="/script.js"></script>
+
+</body>
+</html>
